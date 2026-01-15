@@ -1,20 +1,20 @@
 {
-  "Group": "dev.hytalemodding",
+  "Group": "my.plugin",
   "Name": "ExamplePlugin",
-  "Version": "1.0.0",
+  "Version": "0.0.1",
   "Description": "Description of your plugin",
   "Authors": [
     {
-      "Name": "Your Name",
-      "Email": "your.email@example.com",
-      "Url": "https://your-website.com"
+      "Name": "Qiyas",
+      "Email": "",
+      "Url": ""
     }
   ],
-  "Website": "https://your-plugin-website.com",
+  "Website": "",
   "ServerVersion": "*",
   "Dependencies": {},
   "OptionalDependencies": {},
   "DisabledByDefault": false,
   "IncludesAssetPack": false,
-  "Main": "dev.hytalemodding.ExamplePlugin"
+  "Main": "my.plugin.ExamplePlugin"
 }
