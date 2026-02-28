@@ -1,0 +1,7 @@
+plugin.group=com.heavenage
+plugin.name=Friends
+plugin.version=0.0.1
+
+build.param.serverModsDir=F:/Projects/Hytale/test_server/mods
+build.param.libsDir=F:/Projects/Hytale/libs
+build.param.hytaleServerJarPath=F:/Games/HyTale/HytaleGame/install/release/package/game/latest/Server/HytaleServer.jar

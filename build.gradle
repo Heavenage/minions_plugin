@@ -1,0 +1,96 @@
+plugins {
+    id 'java'
+}
+
+def serverModsDir = project.findProperty("build.param.serverModsDir")?.toString()
+if (serverModsDir == null || serverModsDir.isEmpty()) {
+    throw new GradleException("serverModsDir is not defined")
+}
+
+def libsDir = project.findProperty("build.param.libsDir")?.toString()
+if (libsDir == null || libsDir.isEmpty()) {
+    throw new GradleException("libsDir is not defined")
+}
+
+def hytaleJar = project.findProperty("build.param.hytaleServerJarPath")?.toString()
+if (hytaleJar == null || hytaleJar.isEmpty()) {
+    throw new GradleException("hytaleServerJarPath is not defined")
+}
+
+def pluginGroup = project.findProperty("plugin.group").toString()
+def pluginName = project.findProperty("plugin.name").toString()
+def pluginVersion = project.findProperty("plugin.version").toString()
+
+group = pluginGroup
+version = pluginVersion
+
+// Настройка jar сборки
+jar {
+    archiveBaseName.set(pluginName)
+    archiveVersion.set(pluginVersion)
+    from sourceSets.main.output
+}
+
+processResources {
+    filesMatching('**/manifest.json') {
+        expand(
+            "plugin_group": pluginGroup,
+            "plugin_name": pluginName,
+            "plugin_version": pluginVersion
+        )
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url 'https://www.cursemaven.com' }
+    maven { url "https://maven.minecraftforge.net" }
+    maven { url "https://maven.parchmentmc.org" }
+}
+
+dependencies {
+    implementation files(hytaleJar)
+    implementation files("${libsDir}/DatabaseApi-0.0.1.jar")
+    implementation files("${libsDir}/tinymessage-2.0.0.jar")
+}
+
+
+// ==== Сразу установка в папку сервера ====
+// Установка директории ресурсов
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java']
+        }
+        resources {
+            srcDirs = ['src/main/resources']
+        }
+    }
+}
+// После сборки JAR копируем его
+tasks.named('build') {
+    doLast {
+        def jarFile = tasks.named('jar').get().archiveFile.get().asFile
+        println "Copying ${jarFile.name} to server mods folder..."
+
+        // копирование нового JAR в сервер mods
+        copy {
+            from jarFile
+            into libsDir
+            rename { jarFile.name }
+        }
+
+        // копирование нового JAR в libs
+        copy {
+            from jarFile
+            into serverModsDir
+            rename { jarFile.name }
+        }
+    }
+}
