@@ -1,4 +1,4 @@
-package my.plugin.commands;
+package com.heavenage.friends.commands;
 
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.command.system.AbstractCommand;

@@ -1,4 +1,4 @@
-package my.plugin.events;
+package com.heavenage.friends.events;
 
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.Player;
