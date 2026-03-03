@@ -1,0 +1,9 @@
+friends.addFriendCommand = Добавить друга
+friends.listFriendCommand = Открыть список друзей
+friends.addFriendPlayerArg = Никнейм пользователя
+friends.addFriendFailedOnFind = Не удалось найти такого пользователя. Проверьте правильность написания и убедитесь, что пользователь в сети.
+friends.addFriendSuccess = Запрос в друзья успешно отправлен!
+
+friends.addFriendRequestFrom = Запрос в друзья от
+friends.selfRequestRejected = Нельзя отправить запрос в друзья самому себе!
+friends.alreadyFriendsRejected = Вы уже друзья с {username}!

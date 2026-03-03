@@ -1,0 +1,9 @@
+friends.addFriendCommand = Add friend
+friends.listFriendCommand = Open friend list
+friends.addFriendPlayerArg = Target username
+friends.addFriendFailedOnFind = No such user could be found. Please check your spelling and ensure the user is online.
+friends.addFriendSuccess = Friend request successfully sent!
+
+friends.addFriendRequestFrom = Friend request from
+friends.selfRequestRejected = You can't send yourself a friend request!
+friends.alreadyFriendsRejected = You are already friends with {username}!
