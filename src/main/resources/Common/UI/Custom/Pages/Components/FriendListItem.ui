@@ -1,0 +1,69 @@
+@FriendListAvatarBackground = PatchStyle(TexturePath: "../Heavenage/friend_list_avatar.png");
+@FriendListItemBackground = PatchStyle(TexturePath: "../Heavenage/friend_list_item.png");
+@FriendListDeleteButtonBackground = PatchStyle(TexturePath: "../Heavenage/friend_list_delete.png");
+
+@DeleteDefaultButtonBackground = PatchStyle(TexturePath: "../Heavenage/friend_list_delete.png");
+@DeleteHoveredButtonBackground = PatchStyle(TexturePath: "../Heavenage/friend_list_delete_hovered.png");
+//@DeleteClickedButtonBackground = PatchStyle(TexturePath: "../Heavenage/friend_list_delete_clicked.png");
+
+@InteractiveButtonStyle = ButtonStyle(
+  Default: (Background: @DeleteDefaultButtonBackground),
+  Hovered: (Background: @DeleteHoveredButtonBackground),
+//  Pressed: (Background: @DeleteClickedButtonBackground)
+);
+
+@FriendNameLabelStyle = (
+  FontSize: 18,
+  TextColor: #C2C4CE,
+  HorizontalAlignment: Start,
+  VerticalAlignment: Center,
+  RenderBold: true,
+  FontName: "Secondary",
+  ShrinkTextToFit: true,
+  MinShrinkTextToFitFontSize: 12,
+  Wrap: true
+);
+
+@FriendAvatarLabelStyle = (
+  FontSize: 58,
+  TextColor: #C2C4CE,
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center,
+  RenderBold: true,
+  FontName: "Secondary"
+);
+
+Group #FriendItem{
+  LayoutMode: Left;
+  Anchor: (Width: 516, Height: 124);
+  Padding: (Left: 32);
+  Background: @FriendListItemBackground;
+
+  Group #FriendAvatarBorder{
+    Anchor: (Width: 74, Height: 74);
+    Background: @FriendListAvatarBackground;
+    LayoutMode: MiddleCenter;
+    Label #FriendListAvatar{
+      Anchor: (Width: 64, Height: 64);
+      Text: "X";
+      Style: @FriendAvatarLabelStyle;
+    }
+  }
+
+  Label #FriendName {
+    Anchor: (Width: 352, Height: 124);
+    Style: @FriendNameLabelStyle;
+    Text: "Player";
+  }
+
+  TextField #FriendUuid {
+    Visible: false;
+  }
+
+  Button #RemoveFriendButton {
+    Anchor: (Width: 41, Height: 41);
+    Style: @InteractiveButtonStyle;
+  }
+}
+
+

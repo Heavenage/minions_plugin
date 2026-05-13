@@ -16,7 +16,7 @@ public class FriendService {
 
     public FriendService(){}
 
-    public void request(UUID from, UUID to){
+    public void request(UUID from, UUID to, String senderUsername, String targetUsername){
         var db = DatabaseManager.GetSharedDatabase();
 
         try (Transaction t = db.beginTransaction()){
@@ -24,6 +24,8 @@ public class FriendService {
             friendship.Requester = from;
             friendship.Recipient = to;
             friendship.Status = ModelFriendship.FriendshipStatus.PENDING;
+            friendship.RequesterUsername = senderUsername;
+            friendship.RecipientUsername = targetUsername;
 
             db.save(friendship);
             t.commit();
@@ -80,25 +82,32 @@ public class FriendService {
     public List<FriendListItem> getFriendList(UUID playerUuid){
         var db = DatabaseManager.GetSharedDatabase();
 
-        List<ModelFriendship> friendships = new QueryModelFriendship(db)
+        List<ModelFriendship> asRequester = new QueryModelFriendship(db)
                 .where()
-                .eq(QueryModelFriendship.STATUS, ModelFriendship.FriendshipStatus.ACCEPTED)
-                .or()
-                .eq(QueryModelFriendship.RECIPIENT, playerUuid)
                 .eq(QueryModelFriendship.REQUESTER, playerUuid)
-                .endOr()
+                .eq(QueryModelFriendship.STATUS, ModelFriendship.FriendshipStatus.ACCEPTED)
                 .findList();
 
+        List<ModelFriendship> asRecipient = new QueryModelFriendship(db)
+                .where()
+                .eq(QueryModelFriendship.RECIPIENT, playerUuid)
+                .eq(QueryModelFriendship.STATUS, ModelFriendship.FriendshipStatus.ACCEPTED)
+                .findList();
+
+        List<ModelFriendship> all = new ArrayList<>(asRequester);
+        all.addAll(asRecipient);
 
         List<FriendListItem> friends = new ArrayList<>();
-        for (ModelFriendship f : friendships) {
+        for (ModelFriendship f : all) {
             var item = new FriendListItem();
             if (f.Requester.equals(playerUuid)) {
                 item.UUID = f.Recipient;
+                item.Username = f.RecipientUsername;
             } else {
                 item.UUID = f.Requester;
+                item.Username = f.RequesterUsername;
             }
-            item.Username = Universe.get().getPlayer(item.UUID).getUsername();
+            friends.add(item);
         }
 
         return friends;
@@ -118,5 +127,40 @@ public class FriendService {
                         .eq(QueryModelFriendship.STATUS, ModelFriendship.FriendshipStatus.ACCEPTED)
                         .eq(QueryModelFriendship.REQUESTER, to).eq(QueryModelFriendship.RECIPIENT, from)
                         .exists();
+    }
+
+    public boolean removeFriend(UUID playerUuid, UUID friendUuid) {
+        var db = DatabaseManager.GetSharedDatabase();
+
+        List<ModelFriendship> playerAsRequester = new QueryModelFriendship(db)
+                .where()
+                .eq(QueryModelFriendship.REQUESTER, playerUuid)
+                .eq(QueryModelFriendship.RECIPIENT, friendUuid)
+                .eq(QueryModelFriendship.STATUS, ModelFriendship.FriendshipStatus.ACCEPTED)
+                .findList();
+
+        List<ModelFriendship> playerAsRecipient = new QueryModelFriendship(db)
+                .where()
+                .eq(QueryModelFriendship.REQUESTER, friendUuid)
+                .eq(QueryModelFriendship.RECIPIENT, playerUuid)
+                .eq(QueryModelFriendship.STATUS, ModelFriendship.FriendshipStatus.ACCEPTED)
+                .findList();
+
+        boolean removed = false;
+
+        try (Transaction t = db.beginTransaction()){
+            for (ModelFriendship friendship : playerAsRequester) {
+                db.delete(friendship);
+                removed = true;
+            }
+
+            for (ModelFriendship friendship : playerAsRecipient) {
+                db.delete(friendship);
+                removed = true;
+            }
+            t.commit();
+        }
+
+        return removed;
     }
 }

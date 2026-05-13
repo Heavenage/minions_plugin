@@ -42,12 +42,15 @@ public class AddFriendCmd extends AbstractCommand {
         var store = ref.getStore();
         var world = player.getWorld();
 
+
         String targetPlayer = playerArg.get(context);
+        String targetPlayerUsername;
 
         PlayerRef targetPlayerRef;
 
         try{
             targetPlayerRef = Universe.get().getPlayerByUsername(targetPlayer, NameMatching.EXACT_IGNORE_CASE);
+            targetPlayerUsername = targetPlayerRef.getUsername();
         }catch (Exception ex){
             player.sendMessage(Message.translation("commands.friends.addFriendFailedOnFind"));
             return CompletableFuture.completedFuture(null);
@@ -56,19 +59,21 @@ public class AddFriendCmd extends AbstractCommand {
         world.execute(() -> {
             var playerRef = store.getComponent(ref, PlayerRef.getComponentType());
             var uuid = playerRef.getUuid();
+            String senderUsername = playerRef.getUsername();
             var targetUuid = targetPlayerRef.getUuid();
 
-            if (uuid.equals(targetUuid)){
-                playerRef.sendMessage(Message.translation("commands.friends.selfRequestRejected"));
-                return;
-            }
+            // TODO: вернуть после тестов
+//            if (uuid.equals(targetUuid)){
+//                playerRef.sendMessage(Message.translation("commands.friends.selfRequestRejected"));
+//                return;
+//            }
+//
+//            if (manager.get().isFriends(uuid, targetUuid)){
+//                playerRef.sendMessage(Message.translation("commands.friends.alreadyFriendsRejected").param("username", targetPlayerRef.getUsername()));
+//                return;
+//            }
 
-            if (manager.get().isFriends(uuid, targetUuid)){
-                playerRef.sendMessage(Message.translation("commands.friends.alreadyFriendsRejected").param("username", targetPlayerRef.getUsername()));
-                return;
-            }
-
-            manager.get().request(uuid, targetUuid);
+            manager.get().request(uuid, targetUuid, senderUsername, targetPlayerUsername);
 
             player.sendMessage(Message.translation("commands.friends.addFriendSuccess"));
 

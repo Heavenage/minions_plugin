@@ -1,2 +1,6 @@
 friends.requestSuccessfullyAccepted = {username} принял предложение дружбы!
 friends.friendNotificationLabel = Друзья
+
+friends.friendListLabel = Список друзей
+friends.friendListRemoveAction = Удалить
+friends.friendRemovedNotificationText = Игрок {username} был удален из вашего списка друзей!

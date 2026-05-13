@@ -1,0 +1,108 @@
+$C = "../Common.ui";
+
+@HeaderBackground = PatchStyle(TexturePath: "Heavenage/header.png");
+@SearchBackground = PatchStyle(TexturePath: "Heavenage/search_group.png");
+@SearchFieldBackground = PatchStyle(TexturePath: "Heavenage/search_bar.png");
+@ContentBackground = PatchStyle(TexturePath: "Heavenage/background.png");
+@FooterBackground = PatchStyle(TexturePath: "Heavenage/footer.png");
+
+@DeleteDefaultButtonBackground = PatchStyle(TexturePath: "Heavenage/friend_list_add.png");
+@DeleteHoveredButtonBackground = PatchStyle(TexturePath: "Heavenage/friend_list_add_hovered.png");
+//@DeleteClickedButtonBackground = PatchStyle(TexturePath: "../Heavenage/friend_list_delete_clicked.png");
+
+@InteractiveButtonStyle = ButtonStyle(
+  Default: (Background: @DeleteDefaultButtonBackground),
+  Hovered: (Background: @DeleteHoveredButtonBackground),
+  //  Pressed: (Background: @DeleteClickedButtonBackground)
+);
+
+
+@FriendListLabelStyle = (
+  FontSize: 22,
+  TextColor: #C2C4CE,
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center,
+  RenderUppercase: true,
+  FontName: "Secondary",
+  ShrinkTextToFit: true,
+  MinShrinkTextToFitFontSize: 12,
+  Wrap: true
+);
+
+@PlaceholderLabelStyle = (
+  FontSize: 18,
+  TextColor: #C2C4CE,
+  RenderBold: true,
+  FontName: "Secondary"
+);
+
+$C.@PageOverlay {
+
+  Group #ContainerWrapper{
+    LayoutMode: MiddleCenter;
+    Group #HeavenageContainer {
+      LayoutMode: Top;
+
+      Group #Header {
+        Anchor: (Width: 608, Height: 108);
+        Background: @HeaderBackground;
+
+        Label #FriendListLabel {
+          Style: @FriendListLabelStyle;
+          Text: %ui.friends.friendListLabel;
+        }
+      }
+
+      Group #SearchGroup {
+        LayoutMode: MiddleCenter;
+        Anchor: (Width: 608, Height: 108);
+        Background: @SearchBackground;
+        Group #Search {
+          LayoutMode: Left;
+          CompactTextField #SearchInput {
+            Background: @SearchFieldBackground;
+            Anchor: (Height: 74);
+            CollapsedWidth: 422;
+            ExpandedWidth: 456;
+            PlaceholderText: %server.customUI.searchPlaceholder;
+            Style: @PlaceholderLabelStyle;
+            PlaceholderStyle: @PlaceholderLabelStyle;
+            Padding: (Horizontal: 12, Left: 34);
+            Decoration: (
+              Default: (
+                Icon: (Texture: "Heavenage/search_icon.png", Width: 16, Height: 16, Offset: 9),
+                ClearButtonStyle: @ClearButtonStyle
+              )
+            );
+          }
+
+          Group #AddButtonGroup {
+            Padding: (Left: 5, Bottom: 8);
+            Button #AddFriendButton {
+              Anchor: (Width: 60, Height: 67);
+              Visible: false;
+              Style: @InteractiveButtonStyle;
+            }
+          }
+
+        }
+      }
+
+      Group #Content {
+        Anchor: (Width: 608, Height: 408);
+        Background: @ContentBackground;
+        Padding: (Top: 10, Left: 48, Right: 32, Bottom: 10);
+
+        Group #FriendItemContainer {
+          LayoutMode: TopScrolling;
+          ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        }
+      }
+
+      Group #Footer {
+        Anchor: (Width: 608, Height: 108);
+        Background: @FooterBackground;
+      }
+    }
+  }
+}
