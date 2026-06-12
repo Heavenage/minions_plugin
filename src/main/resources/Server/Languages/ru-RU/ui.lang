@@ -1,6 +1,42 @@
-friends.requestSuccessfullyAccepted = {username} принял предложение дружбы!
-friends.friendNotificationLabel = Друзья
+minions.interactionHints.collect = Нажмите [{key}], чтобы собрать награды
 
-friends.friendListLabel = Список друзей
-friends.friendListRemoveAction = Удалить
-friends.friendRemovedNotificationText = Игрок {username} был удален из вашего списка друзей!
+minions.title=MINION
+
+minions.collect=COLLECT
+minions.upgrade=UPGRADE
+minions.pickUp=PICK UP
+minions.close=CLOSE
+
+minions.storage=STORAGE
+minions.production=PRODUCTION
+minions.currentModule=CURRENT MODULE
+minions.noModule=Empty
+minions.noModuleDescription=No module installed.
+minions.removeModule=REMOVE MODULE
+minions.upgradeCost=UPGRADE COST
+minions.maxTier=Max tier
+minions.free=Free
+
+minions.availableModules=AVAILABLE MODULES
+minions.availableModulesHint=Modules found in your backpack and compatible with this minion.
+minions.noCompatibleModules=No compatible modules
+minions.noCompatibleModulesHint=Put module items into your backpack.
+minions.install=INSTALL
+minions.owned=Owned:
+
+minions.resources.wood=Wood
+minions.resources.plank=Plank
+minions.resources.charcoal=Charcoal
+minions.resources.forest_sigil_fragment=Forest Sigil Fragment
+
+minions.chooseEvolutionFirst=Choose evolution first
+
+minions.evolutionAvailable=Evolution Available
+minions.evolutionAvailableHint=Choose one permanent path for this minion.
+minions.chooseEvolution=Choose
+minions.output=Output
+minions.productionShort=Rate
+
+minions.currentEvolution=Evolution
+minions.noEvolution=None
+minions.noEvolutionDescription=Choose an evolution to specialize this minion.

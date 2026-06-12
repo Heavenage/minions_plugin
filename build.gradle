@@ -59,6 +59,8 @@ dependencies {
     implementation files("${libsDir}/DatabaseApi-0.0.1.jar")
     implementation files("${libsDir}/tinymessage-2.0.0.jar")
     implementation files("${libsDir}/Mail-0.0.1.jar")
+    implementation files("${libsDir}/UnlockPlugin-0.0.1.jar")
+    implementation files("${libsDir}/Collections-0.0.1.jar")
 }
 
 

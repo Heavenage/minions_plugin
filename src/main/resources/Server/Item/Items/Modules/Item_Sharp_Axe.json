@@ -1,0 +1,36 @@
+{
+  "TranslationProperties": {
+    "Name": "items.Item_Sharp_Axe.name",
+    "Description": "items.Item_Sharp_Axe.description"
+  },
+  "Parent": "Template_Food",
+  "Quality": "Common",
+  "Icon": "Icons/ItemsGenerated/Sharp_Axe/icon.png",
+  "ResourceTypes": [
+    {
+      "Id": "Meats"
+    }
+  ],
+  "Recipe": {
+    "TimeSeconds": 4.0,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ResourceTypeId": "Wood_Trunk",
+        "Quantity": 16
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Categories": [
+          "MinionModules"
+        ],
+        "Id": "Bench_MinionModules"
+      }
+    ]
+  },
+  "Scale": 1,
+  "MaxStack": 25,
+  "DropOnDeath": true
+}

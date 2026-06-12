@@ -1,0 +1,136 @@
+$C = "../../Common.ui";
+
+@EvolutionNameStyle = LabelStyle(
+  FontSize: 15,
+  TextColor: #E8DDBE,
+  HorizontalAlignment: Start,
+  VerticalAlignment: Center,
+  RenderBold: true,
+  FontName: "Secondary",
+  ShrinkTextToFit: true,
+  MinShrinkTextToFitFontSize: 11,
+  Wrap: true
+);
+
+@EvolutionDescriptionStyle = LabelStyle(
+  FontSize: 12,
+  TextColor: #C2C4CE,
+  HorizontalAlignment: Start,
+  VerticalAlignment: Center,
+  FontName: "Secondary",
+  ShrinkTextToFit: true,
+  MinShrinkTextToFitFontSize: 10,
+  Wrap: true
+);
+
+@EvolutionTitleStyle = LabelStyle(
+  FontSize: 12,
+  TextColor: #D8A15D,
+  HorizontalAlignment: Start,
+  VerticalAlignment: Center,
+  RenderBold: true,
+  FontName: "Secondary",
+  ShrinkTextToFit: true,
+  MinShrinkTextToFitFontSize: 10,
+  Wrap: true
+);
+
+@EvolutionValueStyle = LabelStyle(
+  FontSize: 12,
+  TextColor: #E8DDBE,
+  HorizontalAlignment: Start,
+  VerticalAlignment: Center,
+  RenderBold: true,
+  FontName: "Secondary",
+  ShrinkTextToFit: true,
+  MinShrinkTextToFitFontSize: 10,
+  Wrap: true
+);
+
+$C.@SimpleContainer #EvolutionCard {
+  LayoutMode: Top;
+  Anchor: (Width: 390, Height: 138);
+  Padding: (Left: 8, Right: 8, Top: 7, Bottom: 7);
+
+  TextField #EvolutionId {
+    Visible: false;
+  }
+
+  Group #EvolutionHeader {
+    LayoutMode: Left;
+    Anchor: (Width: 374, Height: 58);
+
+    Group #EvolutionIconWrapper {
+      Anchor: (Width: 58, Height: 58);
+      LayoutMode: MiddleCenter;
+
+      Group #EvolutionIconContainer {
+        Anchor: (Width: 50, Height: 50);
+        Background: "../SingleAttachment.png";
+
+        ItemIcon #EvolutionOutputIcon {
+          Anchor: (Width: 50, Height: 50);
+        }
+      }
+    }
+
+    Group #EvolutionTextBlock {
+      LayoutMode: Top;
+      Anchor: (Width: 310, Height: 58);
+      Padding: (Left: 8);
+
+      Label #EvolutionName {
+        Anchor: (Width: 302, Height: 24);
+        Text: "Evolution";
+        Style: @EvolutionNameStyle;
+      }
+
+      Label #EvolutionDescription {
+        Anchor: (Width: 302, Height: 34);
+        Text: "Description";
+        Style: @EvolutionDescriptionStyle;
+      }
+    }
+  }
+
+  Group #EvolutionOutputRow {
+    LayoutMode: Left;
+    Anchor: (Width: 374, Height: 24);
+    Padding: (Top: 4);
+
+    Label #EvolutionOutputTitle {
+      Anchor: (Width: 70, Height: 22);
+      Text: %ui.minions.output;
+      Style: @EvolutionTitleStyle;
+    }
+
+    Label #EvolutionOutputValue {
+      Anchor: (Width: 105, Height: 22);
+      Text: "Wood";
+      Style: @EvolutionValueStyle;
+    }
+
+    Label #EvolutionProductionTitle {
+      Anchor: (Width: 82, Height: 22);
+      Text: %ui.minions.productionShort;
+      Style: @EvolutionTitleStyle;
+    }
+
+    Label #EvolutionProductionValue {
+      Anchor: (Width: 112, Height: 22);
+      Text: "1 Wood / 5s";
+      Style: @EvolutionValueStyle;
+    }
+  }
+
+  Group #EvolutionButtonRow {
+    LayoutMode: MiddleCenter;
+    Anchor: (Width: 374, Height: 40);
+    Padding: (Top: 8);
+
+    $C.@SmallSecondaryTextButton #ChooseEvolutionButton {
+      Anchor: (Width: 170, Height: 32);
+      Text: %ui.minions.chooseEvolution;
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "TranslationProperties": {
+    "Name": "items.Item_Storage_Crate.name",
+    "Description": "items.Item_Storage_Crate.description"
+  },
+  "Parent": "Template_Food",
+  "Quality": "Common",
+  "Icon": "Icons/ItemsGenerated/Storage_Crate/icon.png",
+  "ResourceTypes": [
+    {
+      "Id": "Meats"
+    }
+  ],
+  "Recipe": {
+    "TimeSeconds": 4.0,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ResourceTypeId": "Wood_Trunk",
+        "Quantity": 32
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Categories": [
+          "MinionModules"
+        ],
+        "Id": "Bench_MinionModules"
+      }
+    ]
+  },
+  "Scale": 1,
+  "MaxStack": 25,
+  "DropOnDeath": true
+}

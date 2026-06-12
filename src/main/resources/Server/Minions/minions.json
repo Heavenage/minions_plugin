@@ -1,0 +1,90 @@
+{
+  "minions": [
+    {
+      "id": "wood_minion",
+      "displayName": "Wood Minion",
+      "resourceId": "wood",
+      "roleId": "Feran_Minion",
+      "itemId": "Wood_Minion",
+
+      "evolutionUnlockTier": 3,
+
+      "evolutions": [
+        {
+          "id": "basic_gatherer",
+          "displayName": "evolutions.wood.basicGatherer.name",
+          "description": "evolutions.wood.basicGatherer.description",
+          "outputResourceId": "wood",
+          "intervalMultiplier": 0.85,
+          "amountPerCycleMultiplier": 1.25,
+          "storageMultiplier": 1.25
+        },
+        {
+          "id": "sawmill_worker",
+          "displayName": "evolutions.wood.sawmillWorker.name",
+          "description": "evolutions.wood.sawmillWorker.description",
+          "outputResourceId": "plank",
+          "intervalMultiplier": 4.0,
+          "amountPerCycleMultiplier": 1.0,
+          "storageMultiplier": 1.0
+        },
+        {
+          "id": "charcoal_burner",
+          "displayName": "evolutions.wood.charcoalBurner.name",
+          "description": "evolutions.wood.charcoalBurner.description",
+          "outputResourceId": "charcoal",
+          "intervalMultiplier": 6.0,
+          "amountPerCycleMultiplier": 1.0,
+          "storageMultiplier": 1.0
+        },
+        {
+          "id": "forest_carver",
+          "displayName": "evolutions.wood.forestCarver.name",
+          "description": "evolutions.wood.forestCarver.description",
+          "outputResourceId": "forest_sigil_fragment",
+          "intervalMultiplier": 12.0,
+          "amountPerCycleMultiplier": 1.0,
+          "storageMultiplier": 1.0
+        }
+      ],
+
+      "tiers": [
+        {
+          "tier": 1,
+          "intervalSeconds": 5,
+          "amountPerCycle": 1,
+          "maxStorage": 25,
+          "upgradeCostAmount": 0
+        },
+        {
+          "tier": 2,
+          "intervalSeconds": 4,
+          "amountPerCycle": 1,
+          "maxStorage": 50,
+          "upgradeCostAmount": 25
+        },
+        {
+          "tier": 3,
+          "intervalSeconds": 4,
+          "amountPerCycle": 2,
+          "maxStorage": 100,
+          "upgradeCostAmount": 150
+        },
+        {
+          "tier": 4,
+          "intervalSeconds": 4,
+          "amountPerCycle": 2,
+          "maxStorage": 150,
+          "upgradeCostAmount": 75
+        },
+        {
+          "tier": 5,
+          "intervalSeconds": 3,
+          "amountPerCycle": 3,
+          "maxStorage": 250,
+          "upgradeCostAmount": 200
+        }
+      ]
+    }
+  ]
+}

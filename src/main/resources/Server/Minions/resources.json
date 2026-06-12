@@ -1,0 +1,24 @@
+{
+  "resources": [
+    {
+      "id": "wood",
+      "itemId": "Wood_Crystal_Trunk",
+      "displayNameKey": "ui.minions.resources.wood"
+    },
+    {
+      "id": "plank",
+      "itemId": "Wood_Crystal_Branch_Long",
+      "displayNameKey": "ui.minions.resources.plank"
+    },
+    {
+      "id": "charcoal",
+      "itemId": "Ingredient_Charcoal",
+      "displayNameKey": "ui.minions.resources.charcoal"
+    },
+    {
+      "id": "forest_sigil_fragment",
+      "itemId": "Item_Forest_Sigil_Fragment",
+      "displayNameKey": "ui.minions.resources.forestSigilFragment"
+    }
+  ]
+}

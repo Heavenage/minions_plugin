@@ -1,0 +1,105 @@
+$C = "../../Common.ui";
+
+@ModuleNameStyle = LabelStyle(
+  FontSize: 15,
+  TextColor: #E8DDBE,
+  HorizontalAlignment: Start,
+  VerticalAlignment: Center,
+  RenderBold: true,
+  FontName: "Secondary",
+  ShrinkTextToFit: true,
+  MinShrinkTextToFitFontSize: 11,
+  Wrap: true
+);
+
+@ModuleDescriptionStyle = LabelStyle(
+  FontSize: 12,
+  TextColor: #C2C4CE,
+  HorizontalAlignment: Start,
+  VerticalAlignment: Center,
+  FontName: "Secondary",
+  ShrinkTextToFit: true,
+  MinShrinkTextToFitFontSize: 10,
+  Wrap: true
+);
+
+@ModuleAmountStyle = LabelStyle(
+  FontSize: 12,
+  TextColor: #D8A15D,
+  HorizontalAlignment: Start,
+  VerticalAlignment: Center,
+  RenderBold: true,
+  FontName: "Secondary",
+  ShrinkTextToFit: true,
+  MinShrinkTextToFitFontSize: 10,
+  Wrap: true
+);
+
+$C.@SimpleContainer #ModuleItem {
+  LayoutMode: Left;
+  Anchor: (Width: 390, Height: 82);
+  Padding: (Left: 8, Right: 8, Top: 7, Bottom: 7);
+
+  TextField #ModuleId {
+    Visible: false;
+  }
+
+  Group #IconWrapper {
+    Anchor: (Width: 58, Height: 68);
+    LayoutMode: MiddleCenter;
+
+    Group #IconContainer {
+      Anchor: (Width: 50, Height: 50);
+      Background: "../SingleAttachment.png";
+
+      ItemIcon #ModuleIcon {
+        Anchor: (Width: 50, Height: 50);
+      }
+    }
+  }
+
+  Group #TextBlock {
+    LayoutMode: Top;
+    Anchor: (Width: 205, Height: 68);
+    Padding: (Left: 8, Right: 6);
+
+    Label #ModuleName {
+      Anchor: (Width: 198, Height: 22);
+      Text: "Module";
+      Style: @ModuleNameStyle;
+    }
+
+    Label #ModuleDescription {
+      Anchor: (Width: 198, Height: 28);
+      Text: "Description";
+      Style: @ModuleDescriptionStyle;
+    }
+
+    Group #OwnedRow {
+      LayoutMode: Left;
+      Anchor: (Width: 198, Height: 18);
+
+      Label #ModuleOwnedTitle {
+        Anchor: (Width: 55, Height: 18);
+        Text: %ui.minions.owned;
+        Style: @ModuleAmountStyle;
+      }
+
+      Label #ModuleOwnedValue {
+        Anchor: (Width: 135, Height: 18);
+        Text: "1";
+        Style: @ModuleAmountStyle;
+      }
+    }
+  }
+
+  Group #ButtonBlock {
+    Anchor: (Width: 110, Height: 68);
+    LayoutMode: MiddleCenter;
+
+    $C.@SmallSecondaryTextButton #InstallModuleButton {
+      Anchor: (Width: 100, Height: 32);
+      Text: %ui.minions.install;
+    }
+  }
+}

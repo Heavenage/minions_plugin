@@ -1,0 +1,68 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Item_Wood_Minion.name",
+    "Description": "server.items.Item_Wood_Minion.description"
+  },
+  "Quality": "Common",
+  "Icon": "Icons/ItemsGenerated/Wood_Minion/icon.png",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Empty",
+    "DrawType": "Model",
+    "CustomModel": "Resources/Ores/Ore_Large.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Resources/Ores/Ore_Textures/Adamantite.png",
+        "Weight": 1
+      }
+    ],
+    "ParticleColor": "#f3ba9b"
+  },
+  "Recipe": {
+    "TimeSeconds": 4.5,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Adamantite",
+        "Quantity": 4
+      },
+      {
+        "ItemId": "Ingredient_Fabric_Scrap_Cindercloth",
+        "Quantity": 3
+      },
+      {
+        "ItemId": "Ingredient_Leather_Heavy",
+        "Quantity": 4
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Categories": [
+          "Minions"
+        ],
+        "Id": "Bench_Minion"
+      }
+    ]
+  },
+  "Scale": 1,
+  "Interactions": {
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "Simple",
+          "Effects": {
+            "ItemAnimationId": "Interact"
+          },
+          "RunTime": 0.05,
+          "Next": {
+            "Type": "PlaceMinion",
+            "MinionId": "wood_minion"
+          }
+        }
+      ]
+    }
+  },
+  "MaxStack": 1,
+  "DropOnDeath": false
+}

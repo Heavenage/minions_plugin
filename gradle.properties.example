@@ -1,5 +1,5 @@
 plugin.group=com.heavenage
-plugin.name=Friends
+plugin.name=Minions
 plugin.version=0.0.1
 
 build.param.serverModsDir=F:/Projects/Hytale/test_server/mods

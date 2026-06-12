@@ -1,0 +1,8 @@
+wood.basicGatherer.name=Basic Gatherer
+wood.basicGatherer.description=Keeps producing wood, but works faster and stores more.
+wood.sawmillWorker.name=Sawmill Worker
+wood.sawmillWorker.description=Processes wood into planks.
+wood.charcoalBurner.name=Charcoal Burner
+wood.charcoalBurner.description=Burns wood into charcoal.
+wood.forestCarver.name=Forest Carver
+wood.forestCarver.description=Carves forest sigil fragments for expedition keys.

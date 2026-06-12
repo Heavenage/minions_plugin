@@ -1,0 +1,36 @@
+{
+  "TranslationProperties": {
+    "Name": "items.Item_Sawmill_Kit.name",
+    "Description": "items.Item_Sawmill_Kit.description"
+  },
+  "Parent": "Template_Food",
+  "Quality": "Common",
+  "Icon": "Icons/ItemsGenerated/Sawmill_Kit/icon.png",
+  "ResourceTypes": [
+    {
+      "Id": "Meats"
+    }
+  ],
+  "Recipe": {
+    "TimeSeconds": 4.0,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ResourceTypeId": "Wood_Trunk",
+        "Quantity": 24
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Categories": [
+          "MinionModules"
+        ],
+        "Id": "Bench_MinionModules"
+      }
+    ]
+  },
+  "Scale": 1,
+  "MaxStack": 25,
+  "DropOnDeath": true
+}

@@ -1,0 +1,16 @@
+Item_Sawmill_Kit.name=Sawmill Kit
+Item_Sawmill_Kit.description=Allows a wood minion to process wood into planks.
+
+Item_Sharp_Axe.name=Sharp Axe
+Item_Sharp_Axe.description=Increases wood minion production speed.
+
+Item_Storage_Crate.name=Storage Crate
+Item_Storage_Crate.description=Doubles minion storage capacity.
+
+Bench_MinionModules.name=Minion Module Workbench
+Bench_MinionModules.description=Used to craft modules and upgrades for minions.
+benchCategories.workbench.minionModules=Minion Modules
+
+minions.stored.name={minion} T{tier}
+minions.stored.description.withEvolution=Stored minion\nTier: {tier}\nEvolution: {evolution}\n\nPlace to restore this minion.
+minions.stored.description.noEvolution=Stored minion\nTier: {tier}\nEvolution: Not chosen\n\nPlace to restore this minion.

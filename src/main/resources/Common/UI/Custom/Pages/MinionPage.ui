@@ -1,0 +1,396 @@
+$C = "../Common.ui";
+
+@InfoLabelStyle = LabelStyle(
+  Wrap: true,
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center,
+  FontName: "Secondary",
+  RenderBold: true,
+  FontSize: 14,
+  TextColor: #C2C4CE,
+  ShrinkTextToFit: true,
+  MinShrinkTextToFitFontSize: 10
+);
+
+@SmallInfoLabelStyle = LabelStyle(
+  Wrap: true,
+  HorizontalAlignment: Start,
+  VerticalAlignment: Center,
+  FontName: "Secondary",
+  RenderBold: true,
+  FontSize: 13,
+  TextColor: #C2C4CE,
+  ShrinkTextToFit: true,
+  MinShrinkTextToFitFontSize: 10
+);
+
+@ValueLabelStyle = LabelStyle(
+  Wrap: true,
+  HorizontalAlignment: End,
+  VerticalAlignment: Center,
+  FontName: "Secondary",
+  RenderBold: true,
+  FontSize: 14,
+  TextColor: #E8DDBE,
+  ShrinkTextToFit: true,
+  MinShrinkTextToFitFontSize: 10
+);
+
+@CenteredValueLabelStyle = LabelStyle(
+  Wrap: true,
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center,
+  FontName: "Secondary",
+  RenderBold: true,
+  FontSize: 15,
+  TextColor: #E8DDBE,
+  ShrinkTextToFit: true,
+  MinShrinkTextToFitFontSize: 10
+);
+
+@TitleLabelStyle = LabelStyle(
+  Wrap: true,
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center,
+  FontName: "Secondary",
+  RenderBold: true,
+  RenderUppercase: true,
+  FontSize: 21,
+  TextColor: #E8DDBE,
+  ShrinkTextToFit: true,
+  MinShrinkTextToFitFontSize: 13
+);
+
+@SectionTitleStyle = LabelStyle(
+  Wrap: true,
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center,
+  FontName: "Secondary",
+  RenderBold: true,
+  RenderUppercase: true,
+  FontSize: 15,
+  TextColor: #E8DDBE,
+  ShrinkTextToFit: true,
+  MinShrinkTextToFitFontSize: 11
+);
+
+@ModuleDescriptionStyle = LabelStyle(
+  Wrap: true,
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center,
+  FontName: "Secondary",
+  RenderBold: true,
+  FontSize: 12,
+  TextColor: #C2C4CE,
+  ShrinkTextToFit: true,
+  MinShrinkTextToFitFontSize: 10
+);
+
+$C.@PageOverlay {
+  $C.@DecoratedContainer {
+    Anchor: (Width: 790, Height: 625);
+
+    #Title {
+      Group {
+        $C.@Title #MinionPageTitle {
+          @Text = %ui.minions.title;
+        }
+      }
+    }
+
+    #Content {
+      Padding: (Top: 14, Left: 18, Right: 18, Bottom: 14);
+      LayoutMode: Left;
+
+      Group #LeftPanel {
+        LayoutMode: Top;
+        Anchor: (Width: 320, Height: 545);
+        Padding: (Right: 10);
+
+        $C.@SimpleContainer #HeaderBlock {
+          LayoutMode: Top;
+          Anchor: (Width: 310, Height: 108);
+          Padding: (Top: 8, Left: 8, Right: 8, Bottom: 8);
+
+          Group #TitleRow {
+            LayoutMode: Left;
+            Anchor: (Width: 294, Height: 32);
+
+            Label #MinionName {
+              Anchor: (Width: 224, Height: 32);
+              Text: "WOOD MINION";
+              Style: @TitleLabelStyle;
+            }
+
+            Label #TierValue {
+              Anchor: (Width: 66, Height: 32);
+              Text: "T1";
+              Style: @ValueLabelStyle;
+            }
+          }
+
+          Group #CollectPreview {
+            LayoutMode: Left;
+            Anchor: (Width: 294, Height: 58);
+            Padding: (Left: 24, Right: 6, Top: 4);
+
+            Group #ItemWrapper {
+              Anchor: (Width: 54, Height: 54);
+              Padding: (Full: 1);
+
+              Group #ItemContainer {
+                Anchor: (Width: 52, Height: 52);
+                Background: "SingleAttachment.png";
+
+                ItemIcon #CollectIcon {
+                  Anchor: (Width: 52, Height: 52);
+                }
+              }
+            }
+
+            Label #CollectPreviewValue {
+              Anchor: (Width: 205, Height: 54);
+              Padding: (Left: 12);
+              Text: "+0 wood";
+              Style: @InfoLabelStyle;
+            }
+          }
+        }
+
+        $C.@SimpleContainer #StorageBlock {
+          LayoutMode: Top;
+          Anchor: (Width: 310, Height: 122);
+          Padding: (Top: 8, Left: 10, Right: 10, Bottom: 8);
+
+          Group #StorageRow {
+            LayoutMode: Left;
+            Anchor: (Width: 290, Height: 26);
+
+            Label #StorageTitle {
+              Anchor: (Width: 130, Height: 26);
+              Text: %ui.minions.storage;
+              Style: @SmallInfoLabelStyle;
+            }
+
+            Label #StorageValue {
+              Anchor: (Width: 155, Height: 26);
+              Text: "0 / 25";
+              Style: @ValueLabelStyle;
+            }
+          }
+
+          $C.@ProgressBar #StorageProgress {
+            Anchor: (Width: 284, Height: 8);
+            Value: 0.0;
+          }
+
+          Group #CollectButtonRow {
+            LayoutMode: MiddleCenter;
+            Anchor: (Width: 290, Height: 36);
+            Padding: (Top: 8);
+
+            $C.@SmallSecondaryTextButton #CollectButton {
+              Anchor: (Width: 230, Height: 32);
+              Text: %ui.minions.collect;
+            }
+          }
+
+          Group #ProductionRow {
+            LayoutMode: Left;
+            Anchor: (Width: 290, Height: 34);
+            Padding: (Top: 6);
+
+            Label #ProductionTitle {
+              Anchor: (Width: 120, Height: 28);
+              Text: %ui.minions.production;
+              Style: @SmallInfoLabelStyle;
+            }
+
+            Label #ProductionValue {
+              Anchor: (Width: 165, Height: 28);
+              Text: "1 wood / 5s";
+              Style: @ValueLabelStyle;
+            }
+          }
+        }
+
+        $C.@SimpleContainer #EvolutionBlock {
+          LayoutMode: Top;
+          Anchor: (Width: 310, Height: 78);
+          Padding: (Top: 6, Left: 10, Right: 10, Bottom: 6);
+
+          Label #CurrentEvolutionTitle {
+            Anchor: (Width: 290, Height: 22);
+            Text: %ui.minions.currentEvolution;
+            Style: @SectionTitleStyle;
+          }
+
+          Label #CurrentEvolutionName {
+            Anchor: (Width: 290, Height: 24);
+            Text: %ui.minions.noEvolution;
+            Style: @CenteredValueLabelStyle;
+          }
+
+          Label #CurrentEvolutionDescription {
+            Anchor: (Width: 290, Height: 24);
+            Text: %ui.minions.noEvolutionDescription;
+            Style: @ModuleDescriptionStyle;
+          }
+        }
+
+        $C.@SimpleContainer #ModuleBlock {
+          LayoutMode: Top;
+          Anchor: (Width: 310, Height: 126);
+          Padding: (Top: 6, Left: 10, Right: 10, Bottom: 6);
+
+          Label #CurrentModuleTitle {
+            Anchor: (Width: 290, Height: 22);
+            Text: %ui.minions.currentModule;
+            Style: @SectionTitleStyle;
+          }
+
+          Group #CurrentModuleMainRow {
+            LayoutMode: MiddleCenter;
+            Anchor: (Width: 290, Height: 50);
+            Padding: (Top: 2);
+
+            Group #CurrentModuleCard {
+              LayoutMode: Left;
+              Anchor: (Width: 250, Height: 46);
+
+              Group #CurrentModuleIconContainer {
+                Anchor: (Width: 44, Height: 44);
+                Background: "SingleAttachment.png";
+
+                ItemIcon #CurrentModuleIcon {
+                  Anchor: (Width: 44, Height: 44);
+                }
+              }
+
+              Group #CurrentModuleTextBlock {
+                LayoutMode: Top;
+                Anchor: (Width: 198, Height: 44);
+                Padding: (Left: 8);
+
+                Label #CurrentModuleName {
+                  Anchor: (Width: 190, Height: 20);
+                  Text: %ui.minions.emptyModule;
+                  Style: @CenteredValueLabelStyle;
+                }
+
+                Label #CurrentModuleDescription {
+                  Anchor: (Width: 190, Height: 24);
+                  Text: %ui.minions.emptyModuleDescription;
+                  Style: @ModuleDescriptionStyle;
+                }
+              }
+            }
+          }
+
+          Group #CurrentModuleActions {
+            LayoutMode: MiddleCenter;
+            Anchor: (Width: 290, Height: 34);
+            Padding: (Top: 4);
+
+            $C.@SmallSecondaryTextButton #RemoveModuleButton {
+              Anchor: (Width: 210, Height: 30);
+              Text: %ui.minions.removeModule;
+            }
+          }
+        }
+
+        $C.@SimpleContainer #UpgradeBlock {
+          LayoutMode: Top;
+          Anchor: (Width: 310, Height: 78);
+          Padding: (Top: 6, Left: 10, Right: 10, Bottom: 6);
+
+          Group #UpgradeCostRow {
+            LayoutMode: Left;
+            Anchor: (Width: 290, Height: 26);
+
+            Label #UpgradeCostTitle {
+              Anchor: (Width: 130, Height: 26);
+              Text: %ui.minions.upgradeCost;
+              Style: @SmallInfoLabelStyle;
+            }
+
+            Label #UpgradeCostValue {
+              Anchor: (Width: 155, Height: 26);
+              Text: "25 wood";
+              Style: @ValueLabelStyle;
+            }
+          }
+
+          Group #UpgradeButtonRow {
+            LayoutMode: MiddleCenter;
+            Anchor: (Width: 290, Height: 36);
+            Padding: (Top: 6);
+
+            $C.@SmallSecondaryTextButton #UpgradeButton {
+              Anchor: (Width: 230, Height: 30);
+              Text: %ui.minions.upgrade;
+            }
+          }
+        }
+
+        Group #BottomButtons {
+          LayoutMode: Top;
+          Anchor: (Width: 310, Height: 40);
+          Padding: (Top: 6);
+
+          Group #BottomButtonsRow {
+            LayoutMode: Left;
+            Anchor: (Width: 310, Height: 32);
+
+            $C.@SmallSecondaryTextButton #CloseButton {
+              Anchor: (Width: 148, Height: 30);
+              Text: %ui.minions.close;
+            }
+
+            Group #ButtonsSpacer {
+              Anchor: (Width: 8, Height: 30);
+            }
+
+            $C.@SmallSecondaryTextButton #PickupButton {
+              Anchor: (Width: 148, Height: 30);
+              Text: %ui.minions.pickUp;
+            }
+          }
+        }
+      }
+
+      Group #RightPanel {
+        LayoutMode: Top;
+        Anchor: (Width: 420, Height: 545);
+        Padding: (Left: 10);
+
+        $C.@SimpleContainer #AvailableModulesHeader {
+          LayoutMode: Top;
+          Anchor: (Width: 405, Height: 68);
+          Padding: (Top: 6, Left: 8, Right: 8, Bottom: 6);
+
+          Label #AvailableModulesTitle {
+            Anchor: (Width: 389, Height: 26);
+            Text: %ui.minions.availableModules;
+            Style: @SectionTitleStyle;
+          }
+
+          Label #AvailableModulesHint {
+            Anchor: (Width: 389, Height: 30);
+            Text: %ui.minions.availableModulesHint;
+            Style: @InfoLabelStyle;
+          }
+        }
+
+        Group #AvailableModulesContainer {
+          LayoutMode: TopScrolling;
+          Anchor: (Width: 405, Height: 462);
+          Padding: (Top: 6);
+          ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        }
+      }
+    }
+  }
+}
+
+$C.@BackButton {}

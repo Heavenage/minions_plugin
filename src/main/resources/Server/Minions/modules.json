@@ -1,0 +1,58 @@
+{
+  "modules": [
+    {
+      "id": "sharp_axe",
+      "displayName": "modules.sharpAxe.DisplayName",
+      "description": "modules.sharpAxe.Description",
+      "type": "Speed",
+      "itemId": "Item_Sharp_Axe",
+      "allowedMinionIds": [
+        "wood_minion"
+      ],
+      "allowedEvolutionIds": [
+        "*"
+      ],
+      "speedMultiplier": 1.25,
+      "storageMultiplier": 1.0,
+      "outputResourceId": null,
+      "intervalMultiplier": 1.0,
+      "amountPerCycleOverride": -1
+    },
+    {
+      "id": "storage_crate",
+      "displayName": "modules.storageCrate.DisplayName",
+      "description": "modules.storageCrate.Description",
+      "type": "Storage",
+      "itemId": "Item_Storage_Crate",
+      "allowedMinionIds": [
+        "*"
+      ],
+      "allowedEvolutionIds": [
+        "*"
+      ],
+      "speedMultiplier": 1.0,
+      "storageMultiplier": 2.0,
+      "outputResourceId": null,
+      "intervalMultiplier": 1.0,
+      "amountPerCycleOverride": -1
+    },
+    {
+      "id": "sawmill_kit",
+      "displayName": "modules.sawmillKit.DisplayName",
+      "description": "modules.sawmillKit.Description",
+      "type": "Output",
+      "itemId": "Item_Sawmill_Kit",
+      "allowedMinionIds": [
+        "wood_minion"
+      ],
+      "allowedEvolutionIds": [
+        "sawmill_worker"
+      ],
+      "speedMultiplier": 1.0,
+      "storageMultiplier": 1.0,
+      "outputResourceId": "plank",
+      "intervalMultiplier": 4.0,
+      "amountPerCycleOverride": 1
+    }
+  ]
+}
